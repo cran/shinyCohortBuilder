@@ -63,7 +63,8 @@ scb_labels <- list(
   "step" = "Step",
   "filter_discrete_text_bttn_label" = "Set Values",
   "filter_query_bttn_label" = "Set Query",
-  "filter_show_query_bttn_label" = "Show Query"
+  "filter_show_query_bttn_label" = "Show Query",
+  "manage_step" = "Manage Last Step"
 )
 
 #' Default filtering panel icons
@@ -86,7 +87,8 @@ scb_icons <- list(
   "filter_discrete_text_bttn_icon" = shiny::icon("keyboard"),
   "filter_query_bttn_icon" = shiny::icon("arrow-pointer"),
   "filter_show_query_bttn_icon" = shiny::icon("eye"),
-  "dataset_help_icon" = shiny::icon("question-circle")
+  "dataset_help_icon" = shiny::icon("question-circle"),
+  "manage_step" = shiny::icon("pen-to-square")
 )
 
 #' Default color palette used for filter feedback plots
@@ -120,11 +122,15 @@ scb_chart_palette <- list(
 #'
 #' @param session Shiny session object.
 #' @param cohort_id Id of the cohort.
+#' @param step_id Id of the step to check. When NULL (default) all the steps are checked for changes.
 #'
 #' @export
-cb_changed <- function(session, cohort_id) {
+cb_changed <- function(session, cohort_id, step_id = NULL) {
   ns <- session$ns
-  session$input[[ns(paste0(cohort_id, "-cb_data_updated"))]]
+  if (!is.null(step_id)) {
+    step_id <- paste0("_", step_id)
+  }
+  session$input[[ns(paste0(cohort_id, "-cb_data_updated", step_id))]]
 }
 
 
