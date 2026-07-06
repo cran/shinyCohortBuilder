@@ -17,7 +17,8 @@ species_filter <- filter(
 )
 
 ## -----------------------------------------------------------------------------
-evaled_filter <- species_filter(iris_source)
+iris_cohort <- cohort(iris_source, species_filter) |> run()
+evaled_filter <- iris_cohort$get_filter("1", "species")
 class(evaled_filter)
 
 ## -----------------------------------------------------------------------------
@@ -52,7 +53,7 @@ str(evaled_filter, give.attr = FALSE)
 # )
 
 ## ----eval = FALSE-------------------------------------------------------------
-# if (!cohort$get_cache(step_id, filter_id, state = "pre")$n_data) {
+# if (!cohort$get_stats(step_id, filter_id, state = "pre")$n_data) {
 #   return(
 #     list(inputId = input_id, choices = character(0), selected = character(0), label = NULL)
 #   )
@@ -70,12 +71,12 @@ str(evaled_filter, give.attr = FALSE)
 
 ## ----eval = FALSE-------------------------------------------------------------
 # names(
-#   cohort$get_cache(step_id, filter_id, state = "pre")$choices
+#   cohort$get_stats(step_id, filter_id, state = "pre")$choices
 # )
 
 ## ----eval = FALSE-------------------------------------------------------------
 # names(
-#   cohort$get_cache(step_id, filter_id, state = "pre")$choices
+#   cohort$get_stats(step_id, filter_id, state = "pre")$choices
 # )
 
 ## ----eval = FALSE-------------------------------------------------------------
@@ -121,10 +122,10 @@ str(evaled_filter, give.attr = FALSE)
 #             step_id <- filter$step_id
 #             filter_id <- filter$id
 # 
-#             filter_cache <- cohort$get_cache(step_id, filter_id, state = "pre")
-#             filter_value <- extract_selected_value(filter$get_params()$value, filter_cache$choices, FALSE)
-#             plot_data <- filter_cache$choices[filter_value]
-#             n_missing <- filter_cache$n_missing
+#             filter_stats <- cohort$get_stats(step_id, filter_id, state = "pre")
+#             filter_value <- extract_selected_value(filter$get_params()$value, filter_stats$choices, FALSE)
+#             plot_data <- filter_stats$choices[filter_value]
+#             n_missing <- filter_stats$n_missing
 #             if (identical(filter$get_params()$keep_na, FALSE)) {
 #               n_missing <- 0
 #             }
@@ -156,7 +157,7 @@ str(evaled_filter, give.attr = FALSE)
 #             run_flow = FALSE
 #           ))
 #         }
-#       }, ignoreInit = TRUE) %>% .save_observer(input_id, session)
+#       }, ignoreInit = TRUE) |> .save_observer(input_id, session)
 #     },
 #     # other methods
 #   )
@@ -182,7 +183,7 @@ str(evaled_filter, give.attr = FALSE)
 
 ## ----eval = FALSE-------------------------------------------------------------
 # names(
-#   cohort$get_cache(step_id, filter_id, state = "pre")$choices
+#   cohort$get_stats(step_id, filter_id, state = "pre")$choices
 # )
 
 ## ----eval = FALSE-------------------------------------------------------------

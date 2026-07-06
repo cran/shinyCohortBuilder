@@ -48,9 +48,8 @@ overflow: visible;
 }
 </style>
 <style type="text/css" data-origin="pandoc">
-html { -webkit-text-size-adjust: 100%; }
 pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span { line-height: 1.25; }
 pre > code.sourceCode > span:empty { height: 1.2em; }
 .sourceCode { overflow: visible; }
 code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -399,8 +398,8 @@ placeholder and a list of filter renderings.</li>
 <span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>  step <span class="ot">&lt;-</span> cohort<span class="sc">$</span><span class="fu">get_step</span>(step_id)</span>
 <span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>  shiny<span class="sc">::</span><span class="fu">tagList</span>(</span>
 <span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a>    shiny<span class="sc">::</span><span class="fu">htmlOutput</span>(<span class="fu">ns</span>(<span class="fu">paste0</span>(step_id, <span class="st">&quot;-stats&quot;</span>)), <span class="at">class =</span> <span class="st">&quot;scb_data_stats&quot;</span>),</span>
-<span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a>    step<span class="sc">$</span>filters <span class="sc">%&gt;%</span></span>
-<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a>      purrr<span class="sc">::</span><span class="fu">map</span>(<span class="sc">~</span> <span class="fu">.render_filter</span>(.x, step_id, cohort, <span class="at">ns =</span> ns)) <span class="sc">%&gt;%</span></span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a>    step<span class="sc">$</span>filters <span class="sc">|&gt;</span></span>
+<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a>      purrr<span class="sc">::</span><span class="fu">map</span>(<span class="sc">~</span> <span class="fu">.render_filter</span>(.x, step_id, cohort, <span class="at">ns =</span> ns)) <span class="sc">|&gt;</span></span>
 <span id="cb1-7"><a href="#cb1-7" tabindex="-1"></a>      shiny<span class="sc">::</span><span class="fu">div</span>(<span class="at">class =</span> <span class="st">&quot;cb_filters&quot;</span>, <span class="st">`</span><span class="at">data-step_id</span><span class="st">`</span> <span class="ot">=</span> step_id)</span>
 <span id="cb1-8"><a href="#cb1-8" tabindex="-1"></a>  )</span>
 <span id="cb1-9"><a href="#cb1-9" tabindex="-1"></a>}</span></code></pre></div>
@@ -410,8 +409,8 @@ placeholder and a list of filter renderings.</li>
 <div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a>.render_filters.tblist <span class="ot">&lt;-</span> <span class="cf">function</span>(source, cohort, step_id, ns, ...) {</span>
 <span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>  step <span class="ot">&lt;-</span> cohort<span class="sc">$</span><span class="fu">get_step</span>(step_id)</span>
 <span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a></span>
-<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a>  <span class="fu">group_filters</span>(cohort<span class="sc">$</span><span class="fu">get_source</span>(), step<span class="sc">$</span>filters) <span class="sc">%&gt;%</span></span>
-<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a>    purrr<span class="sc">::</span><span class="fu">imap</span>(<span class="sc">~</span> <span class="fu">dataset_filters</span>(.x, .y, step_id, cohort, <span class="at">ns =</span> ns)) <span class="sc">%&gt;%</span></span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a>  <span class="fu">group_filters</span>(cohort<span class="sc">$</span><span class="fu">get_source</span>(), step<span class="sc">$</span>filters) <span class="sc">|&gt;</span></span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a>    purrr<span class="sc">::</span><span class="fu">imap</span>(<span class="sc">~</span> <span class="fu">dataset_filters</span>(.x, .y, step_id, cohort, <span class="at">ns =</span> ns)) <span class="sc">|&gt;</span></span>
 <span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a>    shiny<span class="sc">::</span><span class="fu">div</span>(<span class="at">class =</span> <span class="st">&quot;cb_filters&quot;</span>, <span class="st">`</span><span class="at">data-step_id</span><span class="st">`</span> <span class="ot">=</span> step_id)</span>
 <span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a>}</span></code></pre></div>
 <p>In this example we group all the defined filters by related datasets
@@ -423,8 +422,8 @@ statistics placeholder for each dataset (dataset_filters).</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a>render_filters.db <span class="ot">&lt;-</span> <span class="cf">function</span>(source, cohort, step_id, ns) {</span>
 <span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>  step <span class="ot">&lt;-</span> cohort<span class="sc">$</span><span class="fu">get_step</span>(step_id)</span>
 <span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a></span>
-<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a>  <span class="fu">group_filters_db</span>(cohort<span class="sc">$</span><span class="fu">get_source</span>(), step<span class="sc">$</span>filters) <span class="sc">%&gt;%</span></span>
-<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a>    purrr<span class="sc">::</span><span class="fu">imap</span>(<span class="sc">~</span> <span class="fu">dataset_filters_db</span>(.x, .y, step_id, cohort, <span class="at">ns =</span> ns)) <span class="sc">%&gt;%</span></span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a>  <span class="fu">group_filters_db</span>(cohort<span class="sc">$</span><span class="fu">get_source</span>(), step<span class="sc">$</span>filters) <span class="sc">|&gt;</span></span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a>    purrr<span class="sc">::</span><span class="fu">imap</span>(<span class="sc">~</span> <span class="fu">dataset_filters_db</span>(.x, .y, step_id, cohort, <span class="at">ns =</span> ns)) <span class="sc">|&gt;</span></span>
 <span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a>    <span class="fu">div</span>(<span class="at">class =</span> <span class="st">&quot;cb_filters&quot;</span>, <span class="st">`</span><span class="at">data-step_id</span><span class="st">`</span> <span class="ot">=</span> step_id)</span>
 <span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a>}</span></code></pre></div>
 <ol start="2" style="list-style-type: decimal">
@@ -443,8 +442,8 @@ statistics</strong></li>
 <ul>
 <li>The function should define rendering output for consistent with the
 output placeholder stated within <code>.render_filters</code>.</li>
-<li>It’s recommended the statistics are taken from the Cohort cache
-<code>cohort$get_cache(step_id, state = &quot;pre&quot;)</code>.</li>
+<li>It’s recommended the statistics are taken from the Cohort statistics
+<code>cohort$get_stats(step_id, state = &quot;pre&quot;)</code>.</li>
 <li>It’s recommended the output performs previous step data validation
 (in terms of data existence) and returns descriptive message to the
 user.</li>
@@ -466,11 +465,11 @@ output.</li>
 <span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a>  stats <span class="ot">&lt;-</span> cohort<span class="sc">$</span>attributes<span class="sc">$</span>stats</span>
 <span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a></span>
 <span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a>  session<span class="sc">$</span>output[[<span class="fu">paste0</span>(step_id, <span class="st">&quot;-stats&quot;</span>)]] <span class="ot">&lt;-</span> shiny<span class="sc">::</span><span class="fu">renderUI</span>({</span>
-<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a>    previous <span class="ot">&lt;-</span> cohort<span class="sc">$</span><span class="fu">get_cache</span>(step_id, <span class="at">state =</span> <span class="st">&quot;pre&quot;</span>)<span class="sc">$</span>n_rows</span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a>    previous <span class="ot">&lt;-</span> cohort<span class="sc">$</span><span class="fu">get_stats</span>(step_id, <span class="at">state =</span> <span class="st">&quot;pre&quot;</span>)<span class="sc">$</span>n_rows</span>
 <span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a>    <span class="cf">if</span> (<span class="sc">!</span>previous <span class="sc">&gt;</span> <span class="dv">0</span>) {</span>
 <span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a>      <span class="fu">return</span>(<span class="st">&quot;No data selected in previous step.&quot;</span>)</span>
 <span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a>    }</span>
-<span id="cb4-10"><a href="#cb4-10" tabindex="-1"></a>    current <span class="ot">&lt;-</span> cohort<span class="sc">$</span><span class="fu">get_cache</span>(step_id, <span class="at">state =</span> <span class="st">&quot;post&quot;</span>)<span class="sc">$</span>n_rows</span>
+<span id="cb4-10"><a href="#cb4-10" tabindex="-1"></a>    current <span class="ot">&lt;-</span> cohort<span class="sc">$</span><span class="fu">get_stats</span>(step_id, <span class="at">state =</span> <span class="st">&quot;post&quot;</span>)<span class="sc">$</span>n_rows</span>
 <span id="cb4-11"><a href="#cb4-11" tabindex="-1"></a>    <span class="fu">.pre_post_stats</span>(current, previous, <span class="at">percent =</span> <span class="cn">TRUE</span>, <span class="at">stats =</span> stats)</span>
 <span id="cb4-12"><a href="#cb4-12" tabindex="-1"></a>  })</span>
 <span id="cb4-13"><a href="#cb4-13" tabindex="-1"></a>}</span></code></pre></div>
@@ -485,15 +484,15 @@ output.</li>
 <span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a>  data_filters <span class="ot">&lt;-</span> purrr<span class="sc">::</span><span class="fu">map_chr</span>(step<span class="sc">$</span>filters, get_filter_dataset)</span>
 <span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a>  dataset_names <span class="ot">&lt;-</span> <span class="fu">intersect</span>(dataset_names, data_filters)</span>
 <span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a></span>
-<span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a>  dataset_names <span class="sc">%&gt;%</span> purrr<span class="sc">::</span><span class="fu">walk</span>(</span>
+<span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a>  dataset_names <span class="sc">|&gt;</span> purrr<span class="sc">::</span><span class="fu">walk</span>(</span>
 <span id="cb5-10"><a href="#cb5-10" tabindex="-1"></a>    <span class="sc">~</span> <span class="fu">.sendOutput</span>(</span>
 <span id="cb5-11"><a href="#cb5-11" tabindex="-1"></a>      <span class="fu">paste0</span>(step_id, <span class="st">&quot;-stats_&quot;</span>, .x),</span>
 <span id="cb5-12"><a href="#cb5-12" tabindex="-1"></a>      shiny<span class="sc">::</span><span class="fu">renderUI</span>({</span>
-<span id="cb5-13"><a href="#cb5-13" tabindex="-1"></a>        previous <span class="ot">&lt;-</span> cohort<span class="sc">$</span><span class="fu">get_cache</span>(step_id, <span class="at">state =</span> <span class="st">&quot;pre&quot;</span>)[[.x]]<span class="sc">$</span>n_rows</span>
+<span id="cb5-13"><a href="#cb5-13" tabindex="-1"></a>        previous <span class="ot">&lt;-</span> cohort<span class="sc">$</span><span class="fu">get_stats</span>(step_id, <span class="at">state =</span> <span class="st">&quot;pre&quot;</span>)[[.x]]<span class="sc">$</span>n_rows</span>
 <span id="cb5-14"><a href="#cb5-14" tabindex="-1"></a>        <span class="cf">if</span> (<span class="sc">!</span>previous <span class="sc">&gt;</span> <span class="dv">0</span>) {</span>
 <span id="cb5-15"><a href="#cb5-15" tabindex="-1"></a>          <span class="fu">return</span>(<span class="st">&quot;No data selected in previous step.&quot;</span>)</span>
 <span id="cb5-16"><a href="#cb5-16" tabindex="-1"></a>        }</span>
-<span id="cb5-17"><a href="#cb5-17" tabindex="-1"></a>        current <span class="ot">&lt;-</span> cohort<span class="sc">$</span><span class="fu">get_cache</span>(step_id, <span class="at">state =</span> <span class="st">&quot;post&quot;</span>)[[.x]]<span class="sc">$</span>n_rows</span>
+<span id="cb5-17"><a href="#cb5-17" tabindex="-1"></a>        current <span class="ot">&lt;-</span> cohort<span class="sc">$</span><span class="fu">get_stats</span>(step_id, <span class="at">state =</span> <span class="st">&quot;post&quot;</span>)[[.x]]<span class="sc">$</span>n_rows</span>
 <span id="cb5-18"><a href="#cb5-18" tabindex="-1"></a>        <span class="fu">.pre_post_stats</span>(current, previous, <span class="at">percent =</span> <span class="cn">TRUE</span>, <span class="at">stats =</span> stats)</span>
 <span id="cb5-19"><a href="#cb5-19" tabindex="-1"></a>      }),</span>
 <span id="cb5-20"><a href="#cb5-20" tabindex="-1"></a>      session</span>
@@ -507,15 +506,15 @@ output.</li>
 <span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>  stats <span class="ot">&lt;-</span> cohort<span class="sc">$</span>attributes<span class="sc">$</span>stats</span>
 <span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a></span>
 <span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a>  dataset_names <span class="ot">&lt;-</span> source<span class="sc">$</span>attributes<span class="sc">$</span>tables</span>
-<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a>  dataset_names <span class="sc">%&gt;%</span> purrr<span class="sc">::</span><span class="fu">walk</span>(</span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a>  dataset_names <span class="sc">|&gt;</span> purrr<span class="sc">::</span><span class="fu">walk</span>(</span>
 <span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a>    <span class="sc">~</span> shinyCohortBuilder<span class="sc">::</span><span class="fu">sendOutput</span>(</span>
 <span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a>      <span class="fu">paste0</span>(step_id, <span class="st">&quot;-stats_&quot;</span>, .x),</span>
 <span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a>      shiny<span class="sc">::</span><span class="fu">renderUI</span>({</span>
-<span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a>        previous <span class="ot">&lt;-</span> cohort<span class="sc">$</span><span class="fu">get_cache</span>(step_id, <span class="at">state =</span> <span class="st">&quot;pre&quot;</span>)[[.x]]<span class="sc">$</span>n_rows</span>
+<span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a>        previous <span class="ot">&lt;-</span> cohort<span class="sc">$</span><span class="fu">get_stats</span>(step_id, <span class="at">state =</span> <span class="st">&quot;pre&quot;</span>)[[.x]]<span class="sc">$</span>n_rows</span>
 <span id="cb6-10"><a href="#cb6-10" tabindex="-1"></a>        <span class="cf">if</span> (<span class="sc">!</span>previous <span class="sc">&gt;</span> <span class="dv">0</span>) {</span>
 <span id="cb6-11"><a href="#cb6-11" tabindex="-1"></a>          <span class="fu">return</span>(<span class="st">&quot;No data selected in previous step.&quot;</span>)</span>
 <span id="cb6-12"><a href="#cb6-12" tabindex="-1"></a>        }</span>
-<span id="cb6-13"><a href="#cb6-13" tabindex="-1"></a>        current <span class="ot">&lt;-</span> cohort<span class="sc">$</span><span class="fu">get_cache</span>(step_id, <span class="at">state =</span> <span class="st">&quot;post&quot;</span>)[[.x]]<span class="sc">$</span>n_rows</span>
+<span id="cb6-13"><a href="#cb6-13" tabindex="-1"></a>        current <span class="ot">&lt;-</span> cohort<span class="sc">$</span><span class="fu">get_stats</span>(step_id, <span class="at">state =</span> <span class="st">&quot;post&quot;</span>)[[.x]]<span class="sc">$</span>n_rows</span>
 <span id="cb6-14"><a href="#cb6-14" tabindex="-1"></a>        shinyCohortBuilder<span class="sc">::</span><span class="fu">pre_post_stats</span>(current, previous, <span class="at">percent =</span> <span class="cn">TRUE</span>, <span class="at">stats =</span> stats)</span>
 <span id="cb6-15"><a href="#cb6-15" tabindex="-1"></a>      })</span>
 <span id="cb6-16"><a href="#cb6-16" tabindex="-1"></a>    )</span>
@@ -541,8 +540,8 @@ filters configuration based on Source data</strong></li>
 <code>cohortBuilder::step</code> and attach to the Source using
 <code>add_step</code> method.</li>
 <li>When <code>attach_as = &quot;meta&quot;</code> attach filters to the
-<code>available_filters</code> Source attribute
-(<code>source$attributes$available_filters</code>).</li>
+<code>available_filters</code> Source element
+(<code>source$available_filters</code>).</li>
 <li>The method should return Source object.</li>
 </ul>
 <p>Examples:</p>
@@ -551,16 +550,16 @@ filters configuration based on Source data</strong></li>
 </ul>
 <div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a>autofilter.tblist <span class="ot">&lt;-</span> <span class="cf">function</span>(source, <span class="at">attach_as =</span> <span class="fu">c</span>(<span class="st">&quot;step&quot;</span>, <span class="st">&quot;meta&quot;</span>), ...) {</span>
 <span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a>  attach_as <span class="ot">&lt;-</span> rlang<span class="sc">::</span><span class="fu">arg_match</span>(attach_as)</span>
-<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a>  step_rule <span class="ot">&lt;-</span> source<span class="sc">$</span>dtconn <span class="sc">%&gt;%</span></span>
-<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a>    purrr<span class="sc">::</span><span class="fu">imap</span>(<span class="sc">~</span><span class="fu">filter_rules</span>(.x, .y)) <span class="sc">%&gt;%</span></span>
-<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a>    <span class="fu">unlist</span>(<span class="at">recursive =</span> <span class="cn">FALSE</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a>    purrr<span class="sc">::</span><span class="fu">map</span>(<span class="sc">~</span><span class="fu">do.call</span>(cohortBuilder<span class="sc">::</span>filter, .)) <span class="sc">%&gt;%</span></span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a>  step_rule <span class="ot">&lt;-</span> source<span class="sc">$</span>dtconn <span class="sc">|&gt;</span></span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a>    purrr<span class="sc">::</span><span class="fu">imap</span>(<span class="sc">~</span><span class="fu">filter_rules</span>(.x, .y)) <span class="sc">|&gt;</span></span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a>    <span class="fu">unlist</span>(<span class="at">recursive =</span> <span class="cn">FALSE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a>    purrr<span class="sc">::</span><span class="fu">map</span>(<span class="sc">~</span><span class="fu">do.call</span>(cohortBuilder<span class="sc">::</span>filter, .)) <span class="sc">|&gt;</span></span>
 <span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a>    <span class="fu">unname</span>()</span>
 <span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a></span>
 <span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">identical</span>(attach_as, <span class="st">&quot;meta&quot;</span>)) {</span>
-<span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a>    source<span class="sc">$</span>attributes<span class="sc">$</span>available_filters <span class="ot">&lt;-</span> step_rule</span>
+<span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a>    source<span class="sc">$</span>available_filters <span class="ot">&lt;-</span> step_rule</span>
 <span id="cb7-11"><a href="#cb7-11" tabindex="-1"></a>  } <span class="cf">else</span> {</span>
-<span id="cb7-12"><a href="#cb7-12" tabindex="-1"></a>    source <span class="sc">%&gt;%</span></span>
+<span id="cb7-12"><a href="#cb7-12" tabindex="-1"></a>    source <span class="sc">|&gt;</span></span>
 <span id="cb7-13"><a href="#cb7-13" tabindex="-1"></a>      cohortBuilder<span class="sc">::</span><span class="fu">add_step</span>(<span class="fu">do.call</span>(cohortBuilder<span class="sc">::</span>step, step_rule))</span>
 <span id="cb7-14"><a href="#cb7-14" tabindex="-1"></a>  }</span>
 <span id="cb7-15"><a href="#cb7-15" tabindex="-1"></a></span>
@@ -605,7 +604,7 @@ should point to filter ids.</li>
 <span id="cb8-16"><a href="#cb8-16" tabindex="-1"></a>      <span class="at">id =</span> x<span class="sc">$</span>id,</span>
 <span id="cb8-17"><a href="#cb8-17" tabindex="-1"></a>      <span class="at">dataset =</span> x<span class="sc">$</span><span class="fu">get_params</span>(<span class="st">&quot;dataset&quot;</span>)</span>
 <span id="cb8-18"><a href="#cb8-18" tabindex="-1"></a>    )</span>
-<span id="cb8-19"><a href="#cb8-19" tabindex="-1"></a>  }) <span class="sc">%&gt;%</span> dplyr<span class="sc">::</span><span class="fu">bind_rows</span>()</span>
+<span id="cb8-19"><a href="#cb8-19" tabindex="-1"></a>  }) <span class="sc">|&gt;</span> dplyr<span class="sc">::</span><span class="fu">bind_rows</span>()</span>
 <span id="cb8-20"><a href="#cb8-20" tabindex="-1"></a></span>
 <span id="cb8-21"><a href="#cb8-21" tabindex="-1"></a>  shinyWidgets<span class="sc">::</span><span class="fu">prepare_choices</span>(choices, name, id, dataset)</span>
 <span id="cb8-22"><a href="#cb8-22" tabindex="-1"></a>}</span></code></pre></div>

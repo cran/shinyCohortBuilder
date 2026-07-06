@@ -66,7 +66,7 @@ options("tibble.print_min" = 5)
 # gui(librarian_cohort)
 
 ## -----------------------------------------------------------------------------
-iris_source <- set_source(tblist(iris = iris)) %>% 
+iris_source <- set_source(tblist(iris = iris)) |> 
   autofilter()
 iris_cohort <- cohort(iris_source)
 

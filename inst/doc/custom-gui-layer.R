@@ -10,8 +10,8 @@ library(shinyCohortBuilder)
 #   step <- cohort$get_step(step_id)
 #   shiny::tagList(
 #     shiny::htmlOutput(ns(paste0(step_id, "-stats")), class = "scb_data_stats"),
-#     step$filters %>%
-#       purrr::map(~ .render_filter(.x, step_id, cohort, ns = ns)) %>%
+#     step$filters |>
+#       purrr::map(~ .render_filter(.x, step_id, cohort, ns = ns)) |>
 #       shiny::div(class = "cb_filters", `data-step_id` = step_id)
 #   )
 # }
@@ -20,8 +20,8 @@ library(shinyCohortBuilder)
 # .render_filters.tblist <- function(source, cohort, step_id, ns, ...) {
 #   step <- cohort$get_step(step_id)
 # 
-#   group_filters(cohort$get_source(), step$filters) %>%
-#     purrr::imap(~ dataset_filters(.x, .y, step_id, cohort, ns = ns)) %>%
+#   group_filters(cohort$get_source(), step$filters) |>
+#     purrr::imap(~ dataset_filters(.x, .y, step_id, cohort, ns = ns)) |>
 #     shiny::div(class = "cb_filters", `data-step_id` = step_id)
 # }
 
@@ -29,8 +29,8 @@ library(shinyCohortBuilder)
 # render_filters.db <- function(source, cohort, step_id, ns) {
 #   step <- cohort$get_step(step_id)
 # 
-#   group_filters_db(cohort$get_source(), step$filters) %>%
-#     purrr::imap(~ dataset_filters_db(.x, .y, step_id, cohort, ns = ns)) %>%
+#   group_filters_db(cohort$get_source(), step$filters) |>
+#     purrr::imap(~ dataset_filters_db(.x, .y, step_id, cohort, ns = ns)) |>
 #     div(class = "cb_filters", `data-step_id` = step_id)
 # }
 
@@ -40,11 +40,11 @@ library(shinyCohortBuilder)
 #   stats <- cohort$attributes$stats
 # 
 #   session$output[[paste0(step_id, "-stats")]] <- shiny::renderUI({
-#     previous <- cohort$get_cache(step_id, state = "pre")$n_rows
+#     previous <- cohort$get_stats(step_id, state = "pre")$n_rows
 #     if (!previous > 0) {
 #       return("No data selected in previous step.")
 #     }
-#     current <- cohort$get_cache(step_id, state = "post")$n_rows
+#     current <- cohort$get_stats(step_id, state = "post")$n_rows
 #     .pre_post_stats(current, previous, percent = TRUE, stats = stats)
 #   })
 # }
@@ -58,15 +58,15 @@ library(shinyCohortBuilder)
 #   data_filters <- purrr::map_chr(step$filters, get_filter_dataset)
 #   dataset_names <- intersect(dataset_names, data_filters)
 # 
-#   dataset_names %>% purrr::walk(
+#   dataset_names |> purrr::walk(
 #     ~ .sendOutput(
 #       paste0(step_id, "-stats_", .x),
 #       shiny::renderUI({
-#         previous <- cohort$get_cache(step_id, state = "pre")[[.x]]$n_rows
+#         previous <- cohort$get_stats(step_id, state = "pre")[[.x]]$n_rows
 #         if (!previous > 0) {
 #           return("No data selected in previous step.")
 #         }
-#         current <- cohort$get_cache(step_id, state = "post")[[.x]]$n_rows
+#         current <- cohort$get_stats(step_id, state = "post")[[.x]]$n_rows
 #         .pre_post_stats(current, previous, percent = TRUE, stats = stats)
 #       }),
 #       session
@@ -79,15 +79,15 @@ library(shinyCohortBuilder)
 #   stats <- cohort$attributes$stats
 # 
 #   dataset_names <- source$attributes$tables
-#   dataset_names %>% purrr::walk(
+#   dataset_names |> purrr::walk(
 #     ~ shinyCohortBuilder::sendOutput(
 #       paste0(step_id, "-stats_", .x),
 #       shiny::renderUI({
-#         previous <- cohort$get_cache(step_id, state = "pre")[[.x]]$n_rows
+#         previous <- cohort$get_stats(step_id, state = "pre")[[.x]]$n_rows
 #         if (!previous > 0) {
 #           return("No data selected in previous step.")
 #         }
-#         current <- cohort$get_cache(step_id, state = "post")[[.x]]$n_rows
+#         current <- cohort$get_stats(step_id, state = "post")[[.x]]$n_rows
 #         shinyCohortBuilder::pre_post_stats(current, previous, percent = TRUE, stats = stats)
 #       })
 #     )
@@ -97,16 +97,16 @@ library(shinyCohortBuilder)
 ## ----eval = FALSE-------------------------------------------------------------
 # autofilter.tblist <- function(source, attach_as = c("step", "meta"), ...) {
 #   attach_as <- rlang::arg_match(attach_as)
-#   step_rule <- source$dtconn %>%
-#     purrr::imap(~filter_rules(.x, .y)) %>%
-#     unlist(recursive = FALSE) %>%
-#     purrr::map(~do.call(cohortBuilder::filter, .)) %>%
+#   step_rule <- source$dtconn |>
+#     purrr::imap(~filter_rules(.x, .y)) |>
+#     unlist(recursive = FALSE) |>
+#     purrr::map(~do.call(cohortBuilder::filter, .)) |>
 #     unname()
 # 
 #   if (identical(attach_as, "meta")) {
-#     source$attributes$available_filters <- step_rule
+#     source$available_filters <- step_rule
 #   } else {
-#     source %>%
+#     source |>
 #       cohortBuilder::add_step(do.call(cohortBuilder::step, step_rule))
 #   }
 # 
@@ -132,7 +132,7 @@ library(shinyCohortBuilder)
 #       id = x$id,
 #       dataset = x$get_params("dataset")
 #     )
-#   }) %>% dplyr::bind_rows()
+#   }) |> dplyr::bind_rows()
 # 
 #   shinyWidgets::prepare_choices(choices, name, id, dataset)
 # }
