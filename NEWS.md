@@ -1,3 +1,9 @@
+# shinyCohortBuilder 1.0.1
+
+## Bug fixes
+
+* `cb_ui()` no longer creates the assistant modal when `assistant = FALSE`, preventing `shinychat` from being loaded as a hard dependency in non-assistant apps.
+
 # shinyCohortBuilder 1.0.0
 
 ## New features

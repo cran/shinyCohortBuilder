@@ -998,20 +998,23 @@ cb_ui <- function(id, ..., state = FALSE, steps = TRUE, code = TRUE, attrition =
   # shinyGizmo's modalDialogUI(easyClose = TRUE) sets data-backdrop="false"
   # (no backdrop at all), so clicking outside never closes the modal. Build the
   # modal, then force a dismissable backdrop back on so a background click closes it.
-  assistant_modal <- shinyGizmo::modalDialogUI(
-    modalId = assistant_modal_id,
-    button = NULL,
-    cb_chat_ui(ns("chat")),
-    easyClose = TRUE,
-    footer = shiny::modalButton("Close")
-  )
-  for (i in seq_along(assistant_modal)) {
-    el <- assistant_modal[[i]]
-    if (inherits(el, "shiny.tag") && identical(el$attribs$id, assistant_modal_id)) {
-      el$attribs$`data-backdrop` <- "true"
-      el$attribs$`data-bs-backdrop` <- "true"
-      assistant_modal[[i]] <- el
+  assistant_modal <- if (assistant) {
+    modal <- shinyGizmo::modalDialogUI(
+      modalId = assistant_modal_id,
+      button = NULL,
+      cb_chat_ui(ns("chat")),
+      easyClose = TRUE,
+      footer = shiny::modalButton("Close")
+    )
+    for (i in seq_along(modal)) {
+      el <- modal[[i]]
+      if (inherits(el, "shiny.tag") && identical(el$attribs$id, assistant_modal_id)) {
+        el$attribs$`data-backdrop` <- "true"
+        el$attribs$`data-bs-backdrop` <- "true"
+        modal[[i]] <- el
+      }
     }
+    modal
   }
 
   new_step <- rlang::arg_match(new_step)

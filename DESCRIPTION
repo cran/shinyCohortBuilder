@@ -1,7 +1,7 @@
 Package: shinyCohortBuilder
 Type: Package
 Title: Modular Cohort-Building Framework for Analytical Dashboards
-Version: 1.0.0
+Version: 1.0.1
 Authors@R: 
     c(person('Krystian', 'Igras', 
              email = 'krystian8207@gmail.com', 
@@ -28,7 +28,7 @@ License: MIT + file LICENSE
 Depends: R (>= 4.1.0)
 Imports: glue, bslib, jsonlite, purrr, htmltools, htmlwidgets, shiny
         (>= 1.7.0), shinyWidgets (>= 0.7.0), dplyr, cohortBuilder (>=
-        1.0.0), S7, tryCatchLog, highr, shinyGizmo (>= 0.4.2), rlang
+        1.0.1), S7, tryCatchLog, highr, shinyGizmo (>= 0.4.2), rlang
         (>= 1.0), tibble, lifecycle
 Suggests: queryBuilder (>= 0.1.0), shinyQueryBuilder (>= 0.1.0),
         shinychat, magrittr, pkgload, sass, knitr, rmarkdown, testthat
@@ -48,9 +48,9 @@ Config/testthat/edition: 3
 Config/roxygen2/version: 8.0.0
 RoxygenNote: 7.3.3
 NeedsCompilation: no
-Packaged: 2026-07-05 22:27:29 UTC; krystiai
+Packaged: 2026-11-25 20:46:15 UTC; krystiai
 Author: Krystian Igras [cre, aut],
   Kamil Wais [aut],
   Adam Foryś [ctb]
 Repository: CRAN
-Date/Publication: 2026-07-06 00:00:02 UTC
+Date/Publication: 2026-11-26 13:00:02 UTC

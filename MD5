@@ -1,7 +1,7 @@
-1111278be2d9781fd43e69a1824fb8e8 *DESCRIPTION
+3350cf2adc8bb605148bae7e35841579 *DESCRIPTION
 159e212a075d4235132b116a2f942ba1 *LICENSE
 59cda0b0354273a3a0c52315c6be64e0 *NAMESPACE
-a313ce237c596420352c877e9333c5c6 *NEWS.md
+112be7637feae085e77479e003e2cdf1 *NEWS.md
 2eb655651826720800f432312774435f *R/actions.R
 eda89b18c85d9055effc0dfab89584c7 *R/app.R
 68383ab07c34d0ee3b6d5492d80bfe78 *R/cb_layer.R
@@ -15,7 +15,7 @@ a5831f8b09e1a09d46e98da52951c8f1 *R/filter_datetime_range.R
 7db27cbe3be8d3a339c95db5b88e61dc *R/filter_multi_discrete.R
 92ac2f3d6cd91e9723e9370f369685e6 *R/filter_query.R
 3458e70aa4f0478e7a3724ca66593f64 *R/filter_range.R
-65b70102c47d142e103703ab811e87c8 *R/renders.R
+b3858ee3814981bfba606d632b9ed061 *R/renders.R
 f7410b297569ccbeb1dda970aed264da *R/shinyCohortBuilder-package.R
 58f9c4057e8be97ffcdf32b540b83d91 *R/source.R
 11aaa1ca8bd7fca27e37e48615bbd01d *R/source_tblist.R
